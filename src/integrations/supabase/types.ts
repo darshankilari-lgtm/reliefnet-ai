@@ -14,7 +14,188 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      issues: {
+        Row: {
+          assigned_volunteer_id: string | null
+          created_at: string
+          description: string
+          id: string
+          image_url: string | null
+          language: string | null
+          lat: number
+          lng: number
+          problem_type: string | null
+          required_volunteer: string | null
+          severity: string | null
+          status: string
+          suggested_action: string | null
+          summary: string | null
+          title: string
+          trust_score: number
+          updated_at: string
+          user_id: string
+          verified: boolean
+        }
+        Insert: {
+          assigned_volunteer_id?: string | null
+          created_at?: string
+          description: string
+          id?: string
+          image_url?: string | null
+          language?: string | null
+          lat: number
+          lng: number
+          problem_type?: string | null
+          required_volunteer?: string | null
+          severity?: string | null
+          status?: string
+          suggested_action?: string | null
+          summary?: string | null
+          title: string
+          trust_score?: number
+          updated_at?: string
+          user_id: string
+          verified?: boolean
+        }
+        Update: {
+          assigned_volunteer_id?: string | null
+          created_at?: string
+          description?: string
+          id?: string
+          image_url?: string | null
+          language?: string | null
+          lat?: number
+          lng?: number
+          problem_type?: string | null
+          required_volunteer?: string | null
+          severity?: string | null
+          status?: string
+          suggested_action?: string | null
+          summary?: string | null
+          title?: string
+          trust_score?: number
+          updated_at?: string
+          user_id?: string
+          verified?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "issues_assigned_volunteer_id_fkey"
+            columns: ["assigned_volunteer_id"]
+            isOneToOne: false
+            referencedRelation: "volunteers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      notifications: {
+        Row: {
+          channel: string
+          created_at: string
+          id: string
+          issue_id: string | null
+          message: string
+          volunteer_id: string | null
+        }
+        Insert: {
+          channel: string
+          created_at?: string
+          id?: string
+          issue_id?: string | null
+          message: string
+          volunteer_id?: string | null
+        }
+        Update: {
+          channel?: string
+          created_at?: string
+          id?: string
+          issue_id?: string | null
+          message?: string
+          volunteer_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notifications_issue_id_fkey"
+            columns: ["issue_id"]
+            isOneToOne: false
+            referencedRelation: "issues"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "notifications_volunteer_id_fkey"
+            columns: ["volunteer_id"]
+            isOneToOne: false
+            referencedRelation: "volunteers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          badges: string[]
+          created_at: string
+          email: string | null
+          id: string
+          level: number
+          mobile: string | null
+          name: string
+          points: number
+        }
+        Insert: {
+          badges?: string[]
+          created_at?: string
+          email?: string | null
+          id: string
+          level?: number
+          mobile?: string | null
+          name: string
+          points?: number
+        }
+        Update: {
+          badges?: string[]
+          created_at?: string
+          email?: string | null
+          id?: string
+          level?: number
+          mobile?: string | null
+          name?: string
+          points?: number
+        }
+        Relationships: []
+      }
+      volunteers: {
+        Row: {
+          created_at: string
+          id: string
+          is_active: boolean
+          lat: number
+          lng: number
+          name: string
+          phone: string | null
+          skill: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          lat: number
+          lng: number
+          name: string
+          phone?: string | null
+          skill: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          lat?: number
+          lng?: number
+          name?: string
+          phone?: string | null
+          skill?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
